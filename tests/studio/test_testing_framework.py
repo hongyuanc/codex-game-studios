@@ -125,9 +125,8 @@ class TestingFrameworkTests(unittest.TestCase):
         self.assertEqual(49, len(specs))
 
         labels = {
-            "gpt-5.6": "Sol",
-            "gpt-6.1-sol": "Sol 6.1",
-            "gpt-5.6-luna": "Luna",
+            "gpt-6.2-sol": "Sol",
+            "gpt-6-luna": "Luna",
         }
         required_keys = {
             "name", "description", "model", "model_reasoning_effort",
@@ -511,9 +510,8 @@ class TestingFrameworkTests(unittest.TestCase):
             (NEW / name).read_text(encoding="utf-8")
             for name in ("README.md", "AGENTS.md", "quality-rubric.md")
         )
-        self.assertIn("Sol (`gpt-5.6`)", combined)
-        self.assertIn("Sol 6.1 (`gpt-6.1-sol`)", combined)
-        self.assertIn("Luna (`gpt-5.6-luna`)", combined)
+        self.assertIn("Sol (`gpt-6.2-sol`)", combined)
+        self.assertIn("Luna (`gpt-6-luna`)", combined)
         self.assertIn("maximum delegation depth is 1", combined)
         self.assertIn("parent agent synthesizes", combined)
         self.assertIn("1–3 questions", combined)

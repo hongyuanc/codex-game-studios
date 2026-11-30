@@ -250,15 +250,15 @@ class RoleResolverTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         delegation.resolve_role(fixture, project, "qa-tester")
 
-    def test_model_contract_accepts_sol_61_and_astra_but_rejects_terra(self):
+    def test_model_contract_accepts_sol_62_and_astra_but_rejects_terra(self):
         # Arrange
         delegation = _delegation_module(self)
         path = ROOT / ".codex/agents/engine-programmer.toml"
         raw = path.read_bytes()
-        for model, accepted in (("gpt-6.1-sol", True), ("gpt-6-astra", True),
+        for model, accepted in (("gpt-6.2-sol", True), ("gpt-6.2-astra", True),
                                 ("gpt-5.6-terra", False)):
             with self.subTest(model=model):
-                candidate = raw.replace(b"gpt-6.1-sol", model.encode())
+                candidate = raw.replace(b"gpt-6.2-sol", model.encode())
                 # Act / Assert
                 if accepted:
                     contract = delegation._parse_contract(
@@ -282,7 +282,7 @@ class RoleResolverTests(unittest.TestCase):
             _write_studio_config(project)
             profile = fixture / ".codex/agents/technical-director.toml"
             profile.write_text(profile.read_text().replace(
-                'model = "gpt-5.6"', 'model = "gpt-6-astra"'
+                'model = "gpt-6.2-sol"', 'model = "gpt-6.2-astra"'
             ))
             task = delegation.BoundedTask(
                 objective="Review architecture", owned_paths=("docs/architecture",),
@@ -292,16 +292,16 @@ class RoleResolverTests(unittest.TestCase):
             # Act
             contract = delegation.resolve_role(fixture, project, "technical-director")
             request = delegation.build_default_agent_request(
-                contract, task, supported_models={"gpt-6-astra"},
+                contract, task, supported_models={"gpt-6.2-astra"},
                 supported_reasoning_efforts={"high"},
             )
             # Assert
-            self.assertEqual("gpt-6-astra", request["model"])
+            self.assertEqual("gpt-6.2-astra", request["model"])
             self.assertEqual("high", request["reasoning_effort"])
             self.assertEqual("none", request["fork_turns"])
             with self.assertRaises(ValueError):
                 delegation.build_default_agent_request(
-                    contract, task, supported_models={"gpt-5.6"},
+                    contract, task, supported_models={"gpt-6.2-sol"},
                     supported_reasoning_efforts={"high"},
                 )
 
@@ -515,7 +515,7 @@ class DelegationRoutingTests(unittest.TestCase):
             name="qa-tester",
             description="QA role description",
             developer_instructions="Perform the QA checklist.",
-            model="gpt-5.6-luna",
+            model="gpt-6-luna",
             model_reasoning_effort="medium",
             source_kind="core",
             path=ROOT / ".codex/agents/qa-tester.toml",
@@ -532,19 +532,19 @@ class DelegationRoutingTests(unittest.TestCase):
         request = delegation.build_default_agent_request(
             contract,
             task,
-            supported_models={"gpt-5.6-luna"},
+            supported_models={"gpt-6-luna"},
             supported_reasoning_efforts={"medium"},
         )
 
         self.assertEqual("default", request["agent_type"])
         self.assertEqual("none", request["fork_turns"])
-        self.assertEqual("gpt-5.6-luna", request["model"])
+        self.assertEqual("gpt-6-luna", request["model"])
         self.assertEqual("medium", request["reasoning_effort"])
         for token in (
             "qa-tester",
             "QA role description",
             "Perform the QA checklist.",
-            "Model: gpt-5.6-luna",
+            "Model: gpt-6-luna",
             "Reasoning effort: medium",
             "Review one change",
             "tests/example.py",
@@ -564,7 +564,7 @@ class DelegationRoutingTests(unittest.TestCase):
             name="producer",
             description="Producer",
             developer_instructions="Coordinate.",
-            model="gpt-5.6",
+            model="gpt-6.2-sol",
             model_reasoning_effort="high",
             source_kind="core",
             path=ROOT / ".codex/agents/producer.toml",
@@ -582,7 +582,7 @@ class DelegationRoutingTests(unittest.TestCase):
             delegation.build_default_agent_request(
                 contract,
                 task,
-                supported_models={"gpt-6.1-sol"},
+                supported_models={"gpt-6-luna"},
                 supported_reasoning_efforts={"high"},
             )
 

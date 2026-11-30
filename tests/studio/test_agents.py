@@ -128,11 +128,10 @@ class AgentValidationTests(unittest.TestCase):
         profiles = sorted((ROOT / ".codex/agents").glob("*.toml"))
         profiles += sorted((ROOT / ".codex/agent-packs").glob("*/*.toml"))
         models = [tomllib.loads(path.read_text(encoding="utf-8"))["model"] for path in profiles]
-        self.assertEqual(3, models.count("gpt-5.6"))
-        self.assertEqual(44, models.count("gpt-6.1-sol"))
-        self.assertEqual(2, models.count("gpt-5.6-luna"))
+        self.assertEqual(47, models.count("gpt-6.2-sol"))
+        self.assertEqual(2, models.count("gpt-6-luna"))
 
-    def test_only_selected_roles_use_sol_and_luna(self):
+    def test_only_selected_roles_use_luna(self):
         import tomllib
         profiles = sorted((ROOT / ".codex/agents").glob("*.toml"))
         profiles += sorted((ROOT / ".codex/agent-packs").glob("*/*.toml"))
@@ -140,8 +139,7 @@ class AgentValidationTests(unittest.TestCase):
         for path in profiles:
             data = tomllib.loads(path.read_text(encoding="utf-8"))
             by_model.setdefault(data["model"], set()).add(data["name"])
-        self.assertEqual({"creative-director", "technical-director", "producer"}, by_model["gpt-5.6"])
-        self.assertEqual({"community-manager", "qa-tester"}, by_model["gpt-5.6-luna"])
+        self.assertEqual({"community-manager", "qa-tester"}, by_model["gpt-6-luna"])
 
     def test_unconfigured_template_has_core_and_packed_roster(self):
         import tomllib
@@ -160,5 +158,5 @@ class AgentValidationTests(unittest.TestCase):
         devops = tomllib.loads(
             (ROOT / ".codex/agents/devops-engineer.toml").read_text(encoding="utf-8")
         )
-        self.assertEqual("gpt-6.1-sol", devops["model"])
+        self.assertEqual("gpt-6.2-sol", devops["model"])
         self.assertEqual("high", devops["model_reasoning_effort"])

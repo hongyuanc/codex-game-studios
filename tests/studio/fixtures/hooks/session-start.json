@@ -3,7 +3,7 @@
   "transcript_path": "/repo/.codex/transcripts/session-test-001.jsonl",
   "cwd": "/repo",
   "hook_event_name": "SessionStart",
-  "model": "gpt-6.1-sol",
+  "model": "gpt-6.2-sol",
   "permission_mode": "default",
   "source": "startup"
 }
