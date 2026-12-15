@@ -10,7 +10,7 @@ Before default delegation, run `python3 ../../../tools/codex_studio/agent_delega
 
 ## Codex-native operating rules
 
-Preserve TR-ID, ADR status, traceability, and control-manifest version contracts. Ask at most one user question per turn and wait for the answer. Delegate material architecture choices or conflicts to the `technical-director` Sol Codex custom-agent role. Each displayed and approved section is its bounded changeset and may be written immediately to the already identified architecture path without per-file or per-line reapproval. Multi-file or non-section changes still require one complete proposed changeset listing every path and material edit before approval.
+Preserve TR-ID, ADR status, traceability, and control-manifest version contracts. Ask at most one user question per turn and wait for the answer. Delegate material architecture choices or conflicts to the `technical-director` Codex custom-agent role. Each displayed and approved section is its bounded changeset and may be written immediately to the already identified architecture path without per-file or per-line reapproval. Multi-file or non-section changes still require one complete proposed changeset listing every path and material edit before approval.
 
 # Create Architecture
 
@@ -359,7 +359,7 @@ After finalizing the assembled master architecture document, perform an explicit
 TD-ARCHITECTURE is mandatory in full, lean, and solo modes. Delegate it after
 Phase 7 regardless of optional-review depth.
 
-Delegate the completed architecture to the `technical-director` Sol Codex custom-agent role using gate **TD-ARCHITECTURE** (`../../../.codex/docs/director-gates.md`). Require an evidence-backed verdict against all four gate criteria before proceeding.
+Delegate the completed architecture to the `technical-director` Codex custom-agent role using gate **TD-ARCHITECTURE** (`../../../.codex/docs/director-gates.md`). Require an evidence-backed verdict against all four gate criteria before proceeding.
 
 **Review mode check** — apply before delegating to LP-FEASIBILITY:
 LP-FEASIBILITY is optional and runs only in full mode.

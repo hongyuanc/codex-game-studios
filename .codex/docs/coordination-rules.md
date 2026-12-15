@@ -19,13 +19,13 @@ portable workflow instructions and do not select models in frontmatter.
 
 | Tier | Model | When to use |
 |------|-------|-------------|
-| **Sol** | `gpt-6.2-sol` | Leadership, design, implementation, review, engine specialization, and most production work |
+| **Astra** | `gpt-6.3-astra` | Creative direction, technical direction, and production decisions |
+| **Sol** | `gpt-6.2-sol` | Design, implementation, review, engine specialization, and most production work |
 | **Luna** | `gpt-6-luna` | Bounded routine QA and community operations with low or medium reasoning |
 
-Luna is reserved for `qa-tester` and `community-manager`. All other profiles use
-Sol under the balanced defaults. GPT-6.2 Astra (`gpt-6.2-astra`) is also supported
-as an explicit role-model choice for demanding tasks. Set the selected source
-role TOML model field and rebuild the plugin payload. Preserve the role contract
+Luna is reserved for `qa-tester` and `community-manager`. Astra handles
+`creative-director`, `technical-director`, and `producer`. Other roles use Sol.
+To override a default, edit the source TOML model field and rebuild the plugin payload. Preserve the role contract
 and select reasoning supported by the host.
 
 If a configured model is unavailable, report it and ask before selecting a

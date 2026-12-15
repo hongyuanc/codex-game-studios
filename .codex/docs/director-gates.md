@@ -128,7 +128,7 @@ For phase gates, record in `docs/architecture/architecture.md` or
 
 ## Tier 1 — Creative Director Gates
 
-Agent: `creative-director` | Model tier: Sol | Domain: Vision, pillars, player experience
+Agent: `creative-director` | Model tier: Astra | Domain: Vision, pillars, player experience
 
 ---
 
@@ -270,7 +270,7 @@ any session that produces player feedback
 
 ## Tier 1 — Technical Director Gates
 
-Agent: `technical-director` | Model tier: Sol | Domain: Architecture, engine risk, performance
+Agent: `technical-director` | Model tier: Astra | Domain: Architecture, engine risk, performance
 
 ---
 
@@ -416,7 +416,7 @@ or before finalizing any engine-specific implementation approach
 
 ## Tier 1 — Producer Gates
 
-Agent: `producer` | Model tier: Sol | Domain: Scope, timeline, dependencies, production risk
+Agent: `producer` | Model tier: Astra | Domain: Scope, timeline, dependencies, production risk
 
 ---
 

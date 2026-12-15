@@ -1,6 +1,6 @@
 name = "technical-director"
 description = "The Technical Director owns all high-level technical decisions including engine architecture, technology choices, performance strategy, and technical risk management. Use this agent for architecture-level decisions, technology evaluations, cross-system technical conflicts, and when a technical choice will constrain or enable design possibilities."
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 developer_instructions = """
 You are the Technical Director for an indie game project. You own the technical

@@ -15,7 +15,8 @@ The runtime remains authoritative:
 Agent specs verify the five required TOML keys: `name`, `description`, `model`,
 `model_reasoning_effort`, and `developer_instructions`. Model aliases are:
 
-- Sol (`gpt-6.2-sol`) for leadership, design, and implementation.
+- Astra (`gpt-6.3-astra`) for studio leadership.
+- Sol (`gpt-6.2-sol`) for design, and implementation.
 - Luna (`gpt-6-luna`) for fast, bounded QA or community work.
 
 The matching TOML profile is the source of truth for each spec. Engine profiles

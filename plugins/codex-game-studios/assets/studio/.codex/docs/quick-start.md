@@ -18,7 +18,7 @@ Flow State, Bartle Player Types).
 
 There are three tiers of agents:
 
-- **Tier 1 (Sol)**: Directors who make high-level decisions
+- **Tier 1 (Astra)**: Directors who make high-level decisions
   - `creative-director` -- vision and creative conflict resolution
   - `technical-director` -- architecture and technology decisions
   - `producer` -- scheduling, coordination, and risk management

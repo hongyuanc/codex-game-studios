@@ -17,6 +17,7 @@ Each agent spec identifies the actual `.toml` path and verifies the exact keys
 `name`, `description`, `model`, `model_reasoning_effort`, and
 `developer_instructions`. It records the runtime route exactly:
 
+- Astra (`gpt-6.3-astra`)
 - Sol (`gpt-6.2-sol`)
 - Luna (`gpt-6-luna`)
 

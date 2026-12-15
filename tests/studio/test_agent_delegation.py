@@ -275,28 +275,21 @@ class RoleResolverTests(unittest.TestCase):
         # Arrange
         delegation = _delegation_module(self)
         with tempfile.TemporaryDirectory() as directory:
-            fixture = Path(directory) / "studio"
-            shutil.copytree(ROOT / ".codex", fixture / ".codex")
-            project = Path(directory) / "project"
-            project.mkdir()
+            project = Path(directory)
             _write_studio_config(project)
-            profile = fixture / ".codex/agents/technical-director.toml"
-            profile.write_text(profile.read_text().replace(
-                'model = "gpt-6.2-sol"', 'model = "gpt-6.2-astra"'
-            ))
             task = delegation.BoundedTask(
                 objective="Review architecture", owned_paths=("docs/architecture",),
                 inputs=("approved design",), acceptance_criteria=("report findings",),
                 required_evidence=("review report",), prohibited_actions=("do not edit",),
             )
             # Act
-            contract = delegation.resolve_role(fixture, project, "technical-director")
+            contract = delegation.resolve_role(ROOT, project, "technical-director")
             request = delegation.build_default_agent_request(
-                contract, task, supported_models={"gpt-6.2-astra"},
+                contract, task, supported_models={"gpt-6.3-astra"},
                 supported_reasoning_efforts={"high"},
             )
             # Assert
-            self.assertEqual("gpt-6.2-astra", request["model"])
+            self.assertEqual("gpt-6.3-astra", request["model"])
             self.assertEqual("high", request["reasoning_effort"])
             self.assertEqual("none", request["fork_turns"])
             with self.assertRaises(ValueError):
@@ -564,7 +557,7 @@ class DelegationRoutingTests(unittest.TestCase):
             name="producer",
             description="Producer",
             developer_instructions="Coordinate.",
-            model="gpt-6.2-sol",
+            model="gpt-6.3-astra",
             model_reasoning_effort="high",
             source_kind="core",
             path=ROOT / ".codex/agents/producer.toml",

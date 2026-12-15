@@ -1351,7 +1351,7 @@ _MIGRATION_STATE_KEYS = {
 _INSTALLED_PATH_KEYS = {"path", "installed_hash", "ownership", "merge", "block_hash"}
 # payload-inventory-attestation:start
 _INSTALLED_INVENTORY_ENTRY_COUNT = 516
-_INSTALLED_INVENTORY_SHA256 = "319ac6a35635d8370cb847c58c39ae8f17a3b9f2cc11e45000a8a27a5779cf47"
+_INSTALLED_INVENTORY_SHA256 = "02a1b589f2672d6d36e5c20ac03d8a7115d5eb5c9e18e1b8b7d6142f6f393dfd"
 # payload-inventory-attestation:end
 _INSTALLED_VERSION = "2.0.3"
 _HASH = re.compile(r"[0-9a-f]{64}\Z")

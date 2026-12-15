@@ -125,6 +125,7 @@ class TestingFrameworkTests(unittest.TestCase):
         self.assertEqual(49, len(specs))
 
         labels = {
+            "gpt-6.3-astra": "Astra",
             "gpt-6.2-sol": "Sol",
             "gpt-6-luna": "Luna",
         }

@@ -6,10 +6,10 @@ activates exactly one five-profile pack without touching user-created agents.
 When a task spans multiple domains, the coordinating agent (usually `producer`
 or the domain lead) delegates bounded work to specialists.
 
-Sol uses `gpt-6.2-sol`, and Luna uses
+Astra uses `gpt-6.3-astra`, Sol uses `gpt-6.2-sol`, and Luna uses
 `gpt-6-luna`. Agent TOMLs are authoritative for routing.
 
-## Tier 1 -- Leadership Agents (Sol)
+## Tier 1 -- Leadership Agents (Astra)
 | Agent | Domain | When to Use |
 |-------|--------|-------------|
 | `creative-director` | High-level vision | Major creative decisions, pillar conflicts, tone/direction |

@@ -810,7 +810,7 @@ skills:
 
 agents:
   # Model route is verified from each runtime TOML; tier does not imply model.
-  # Leadership profiles (Sol as declared by runtime)
+  # Director profiles (Astra or Sol as declared by runtime)
   - name: creative-director
     spec: Codex Studio Testing Framework/agents/directors/creative-director.md
     last_spec: ""

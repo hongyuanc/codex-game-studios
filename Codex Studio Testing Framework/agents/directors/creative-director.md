@@ -4,7 +4,7 @@
 
 - Runtime profile: `.codex/agents/creative-director.toml`
 - Required TOML keys: `name`, `description`, `model`, `model_reasoning_effort`, `developer_instructions`
-- Model route: **Sol** (`gpt-6.2-sol`)
+- Model route: **Astra** (`gpt-6.3-astra`)
 - Reasoning effort: `high`
 - Behavioral source: the TOML `developer_instructions` value; the profile is not a Markdown/frontmatter agent definition.
 - Delegation: this profile may be selected only as a direct child custom agent. The maximum delegation depth is 1; the child returns scoped evidence and the parent agent synthesizes the user-facing result.

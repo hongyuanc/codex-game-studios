@@ -10,7 +10,7 @@ Before default delegation, run `python3 ../../../tools/codex_studio/agent_delega
 
 ## Codex-native operating rules
 
-Preserve TR-ID, ADR status, traceability, and manifest-version contracts. Keep reviewed source artifacts read-only, cite repository evidence, and delegate material architecture conflicts to the `technical-director` Sol Codex custom-agent role. Ask one question per turn. Write only an approved report changeset; source fixes require separate explicit authorization.
+Preserve TR-ID, ADR status, traceability, and manifest-version contracts. Keep reviewed source artifacts read-only, cite repository evidence, and delegate material architecture conflicts to the `technical-director` Codex custom-agent role. Ask one question per turn. Write only an approved report changeset; source fixes require separate explicit authorization.
 
 # Architecture Review
 
